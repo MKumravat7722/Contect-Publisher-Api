@@ -1,0 +1,36 @@
+# PostgreSQL. Versions 9.3 and up are supported.
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  host: <%= ENV["DATABASE_HOST"] || "localhost" %>
+  username: <%= ENV["DATABASE_USERNAME"] || "postgres" %>
+  password: <%= ENV["DATABASE_PASSWORD"] || "postgres" %>
+
+development:
+  <<: *default
+  database: contect_publisher_api_development
+
+test:
+  <<: *default
+  database: contect_publisher_api_test
+
+production:
+  primary: &primary_production
+    url: <%= ENV["DATABASE_URL"] %>   # Render will inject this
+
+  # Optional extra DBs (safe to keep, not required)
+  cache:
+    <<: *primary_production
+    database: <%= ENV['CACHE_DATABASE_URL'] || ENV['DATABASE_URL'] %>
+    migrations_paths: db/cache_migrate
+
+  queue:
+    <<: *primary_production
+    database: <%= ENV['QUEUE_DATABASE_URL'] || ENV['DATABASE_URL'] %>
+    migrations_paths: db/queue_migrate
+
+  cable:
+    <<: *primary_production
+    database: <%= ENV['CABLE_DATABASE_URL'] || ENV['DATABASE_URL'] %>
+    migrations_paths: db/cable_migrate
