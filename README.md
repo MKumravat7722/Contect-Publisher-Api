@@ -1,24 +1,29 @@
-# README
+# Rails API – Content Publisher Backend
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+This is the backend API for the Content Publisher application, built with Ruby on Rails and PostgreSQL.
 
-Things you may want to cover:
+## 🚀 Features
+- User authentication with JWT
+- CRUD operations for Publications
+- User authorization (User)
+- PostgreSQL database
+- CORS enabled for frontend access
 
-* Ruby version
+---
 
-* System dependencies
+## 🛠️ Tech Stack
+- **Ruby**: 3.x
+- **Rails**: 7.x
+- **Database**: PostgreSQL
+- **Auth**: JWT
 
-* Configuration
+---
 
-* Database creation
+## 📦 Installation
 
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+```bash
+git clone <your-backend-repo-url>
+cd backend
+bundle install
+rails db:create db:migrate
+rails server
