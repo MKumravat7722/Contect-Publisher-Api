@@ -5,9 +5,10 @@ This is the backend API for the Content Publisher application, built with Ruby o
 ## 🚀 Features
 - User authentication with JWT
 - CRUD operations for Publications
-- User authorization (User)
+- authorization (User)
 - PostgreSQL database
 - CORS enabled for frontend access
+- Deployed on Render
 
 ---
 
@@ -16,6 +17,8 @@ This is the backend API for the Content Publisher application, built with Ruby o
 - **Rails**: 7.x
 - **Database**: PostgreSQL
 - **Auth**: JWT
+- **Hosting**: Render
+-  **URL** https://contect-publisher-api.onrender.com
 
 ---
 
